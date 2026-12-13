@@ -1,0 +1,12 @@
+.app-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 24px;
+}
+
+.app-logo {
+	width: 100px;
+	height: 100px;
+	object-fit: contain;
+}
