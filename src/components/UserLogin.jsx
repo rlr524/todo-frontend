@@ -46,3 +46,5 @@ function UserLogin() {
         </main>
     )
 }
+
+export default UserLogin;

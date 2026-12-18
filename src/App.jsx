@@ -10,7 +10,6 @@ function App() {
 			<Routes>
 				<Route path="/login" element={<UserLogin />} />
 			</Routes>
-			<UserLogin />
 		</>
 	);
 }
