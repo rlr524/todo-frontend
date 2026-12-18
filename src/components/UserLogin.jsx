@@ -2,7 +2,7 @@ import "./UserLogin.css";
 import { useState } from "react";
 
 function UserLogin() {
-    const [username, setUsername] = useState("");
+    const [userName, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -15,7 +15,7 @@ function UserLogin() {
             const response = await fetch("https://api.emiyanet.com/api/v1/auth/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password }),
+                body: JSON.stringify({ username: userName, password }),
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || data.detail || "Login failed. Check your credentials.");
@@ -37,7 +37,7 @@ function UserLogin() {
             <form className="login-form" onSubmit={handleSubmit}>
                 <h2>Log in</h2>
                 <label htmlFor="username">Username</label>
-                <input id="username" name="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required />
+                <input id="username" name="username" autoComplete="username" value={userName} onChange={(e) => setUsername(e.target.value)} required />
                 <label htmlFor="password">Password</label>
                 <input id="password" name="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
                 {error && <p className="login-error" role="alert">{error}</p>}
